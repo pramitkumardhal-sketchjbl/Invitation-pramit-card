@@ -1,0 +1,821 @@
+:root {
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --gold-dark: #aa7c11;
+    --red-dark: #6e0d16;
+    --puja-orange: #e25822;
+    --puja-red: #d32f2f;
+    --dark-bg: #0f172a;
+    --card-bg: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* App Container */
+#app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar / Header */
+header {
+    padding: 3rem 2rem 1rem 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0) 100%);
+}
+
+header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+    letter-spacing: 2px;
+}
+
+header p {
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+    font-size: 1.1rem;
+}
+
+/* Home View */
+.home-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 3rem;
+    padding: 4rem 2rem;
+    flex-wrap: wrap;
+}
+
+.option-card {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    width: 350px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.option-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    z-index: 0;
+    transition: var(--transition);
+}
+
+.option-card:hover::before {
+    opacity: 0.4;
+    transform: scale(1.05);
+}
+
+.option-card.wedding::before {
+    background-image: url('wedding_bg.png');
+}
+
+.option-card.puja::before {
+    background-image: url('puja_bg.png');
+}
+
+.option-card.annaprashan::before {
+    background-image: url('annaprashan_bg.png');
+}
+
+.option-card.housewarming::before {
+    background-image: url('griha_pravesh_bg.png');
+}
+
+.option-card.anniversary::before {
+    background-image: url('wedding_bg.png'); /* Reused elegant background */
+}
+
+.option-card.conf::before {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+}
+
+.option-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border-color: var(--gold);
+}
+
+.option-card .icon {
+    font-size: 4rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+}
+
+.option-card h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+    color: #fff;
+}
+
+.option-card p {
+    color: #cbd5e1;
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+    line-height: 1.5;
+}
+
+/* Form Views */
+.form-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 4rem auto;
+    background-color: var(--card-bg);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.form-header h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+    background-color: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.file-upload-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    border: 2px dashed rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background-color: rgba(15, 23, 42, 0.6);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--gold);
+    background-color: rgba(15, 23, 42, 0.8);
+}
+
+.file-upload-wrapper input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-upload-content {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.file-upload-content i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-main);
+    text-shadow: none;
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: #fff;
+    transform: translateY(-3px);
+}
+
+.form-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Generated Card Views */
+.result-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.card-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.generated-card {
+    position: relative;
+    width: 600px;
+    min-height: 850px;
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.card-inner-overlay {
+    background: radial-gradient(circle, rgba(255,255,255,0.95) 20%, rgba(255,255,255,0.7) 60%, rgba(255,255,255,0.2) 100%);
+    padding: 4rem 3rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    height: 94%;
+    margin: 3%;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+}
+
+/* Wedding Card Specifics */
+.wedding-card {
+    background-image: url('wedding_bg.png');
+    background-size: cover;
+    background-position: center;
+    color: #3e0c0f;
+    border: 10px solid var(--gold);
+}
+
+.wedding-card::after {
+    content: '';
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 2px solid rgba(212, 175, 55, 0.6);
+    pointer-events: none;
+}
+
+.wedding-card .couple-photo-container {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    overflow: hidden;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.wedding-card .couple-photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wedding-card .invite-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #5a1818;
+}
+
+.wedding-card .parents-names {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #8c1c1c;
+}
+
+.wedding-card .couple-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5rem;
+    color: #b01a1a;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+}
+
+.wedding-card .ampersand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--gold-dark);
+}
+
+.wedding-card .details-box {
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: 1.5rem 0;
+    margin-bottom: 1.5rem;
+    width: 85%;
+}
+
+.wedding-card .detail-item {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Puja Card Specifics */
+.puja-card {
+    background-image: url('puja_bg.png');
+    background-size: cover;
+    background-position: center;
+    color: #4a1c0d;
+    border: 10px solid #c9651c;
+}
+
+.puja-card::after {
+    content: '';
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 2px solid rgba(201, 101, 28, 0.6);
+    pointer-events: none;
+}
+
+.puja-card .header-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #d32f2f;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+}
+
+.puja-card .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #c9651c;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+}
+
+.puja-card .organizer-name {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #8c1c1c;
+    margin-bottom: 2rem;
+    line-height: 1.3;
+}
+
+.puja-card .invitation-body {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: #4a1c0d;
+}
+
+.puja-card .puja-details {
+    background: rgba(255,255,255,0.85);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid rgba(201, 101, 28, 0.4);
+    width: 95%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.puja-card .detail-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.puja-card .detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.puja-card .detail-row i {
+    color: #c9651c;
+    font-size: 1.2rem;
+}
+
+/* Annaprashan Card Specifics */
+.anna-card {
+    background-image: url('annaprashan_bg.png');
+    background-size: cover;
+    background-position: center;
+    color: #2b4c7e;
+    border: 10px solid #82b1ff;
+    border-radius: 20px;
+}
+
+.anna-card::after {
+    content: '';
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 3px dashed #ffb6c1;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.anna-sparkles {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: #e91e63;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.anna-details-section {
+    background: rgba(255,255,255,0.9);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid #ffb6c1;
+    width: 90%;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.anna-big-day {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #e91e63;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.anna-card .detail-row {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    color: #2b4c7e;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+}
+
+.anna-footer {
+    font-family: 'Inter', sans-serif;
+    color: #4a1c0d;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .generated-card {
+        width: 100%;
+        max-width: 400px;
+        min-height: 600px;
+        padding: 0;
+    }
+    .card-inner-overlay {
+        padding: 2rem 1rem;
+    }
+    .wedding-card .couple-names {
+        font-size: 3.5rem;
+    }
+    .wedding-card .couple-photo-container {
+        width: 120px;
+        height: 120px;
+    }
+    .puja-card .header-title {
+        font-size: 2rem;
+    }
+    .puja-card .organizer-name {
+        font-size: 1.6rem;
+    }
+    .anna-sparkles {
+        font-size: 2.5rem;
+    }
+}
+
+/* Durga Puja Themes & Design Grid */
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+.design-option {
+    height: 180px;
+    border-radius: 10px;
+    border: 4px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.design-option:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(212,175,55,0.4);
+}
+.design-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    text-align: center;
+    padding: 0.6rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* Base Theme Generation Rules */
+/* Wedding Themes */
+.w-theme-1 { background-image: url('wedding_theme_1.jpg'); }
+.w-theme-2 { background-image: url('wedding_theme_2.jpg'); }
+.w-theme-3 { background-image: url('wedding_theme_3.jpg'); }
+.w-theme-4 { background-image: url('wedding_theme_4.jpg'); }
+.w-theme-5 { background-image: url('wedding_theme_5.jpg'); }
+
+.wedding-card.w-theme-1, .anniversary-card.w-theme-1 { background-image: url('wedding_theme_1.jpg'); }
+.wedding-card.w-theme-2, .anniversary-card.w-theme-2 { background-image: url('wedding_theme_2.jpg'); }
+.wedding-card.w-theme-3, .anniversary-card.w-theme-3 { background-image: url('wedding_theme_3.jpg'); }
+.wedding-card.w-theme-4, .anniversary-card.w-theme-4 { background-image: url('wedding_theme_4.jpg'); }
+.wedding-card.w-theme-5, .anniversary-card.w-theme-5 { background-image: url('wedding_theme_5.jpg'); }
+
+/* Puja Themes */
+.puja-card.theme-1, .design-option.theme-1 { background-image: url('puja_bg.png'); }
+.puja-card.theme-2, .design-option.theme-2 { background-image: url('puja_theme_2.jpg'); }
+.puja-card.theme-3, .design-option.theme-3 { background-image: url('puja_theme_3.jpg'); }
+.puja-card.theme-4, .design-option.theme-4 { background-image: url('puja_theme_4.jpg'); }
+.puja-card.theme-5, .design-option.theme-5 { background-image: url('puja_theme_5.jpg'); }
+
+/* Annaprashan Themes */
+.anna-theme-1, .design-option.anna-theme-1 { background-image: url('annaprashan_bg.png'); }
+.anna-theme-2, .design-option.anna-theme-2 { background-image: url('anna_theme_2.jpg'); }
+.anna-theme-3, .design-option.anna-theme-3 { background-image: url('anna_theme_3.jpg'); }
+.anna-theme-4, .design-option.anna-theme-4 { background-image: url('anna_theme_4.jpg'); }
+
+.anna-card.anna-theme-1 { background-image: url('annaprashan_bg.png'); }
+.anna-card.anna-theme-2 { background-image: url('anna_theme_2.jpg'); }
+.anna-card.anna-theme-3 { background-image: url('anna_theme_3.jpg'); }
+.anna-card.anna-theme-4 { background-image: url('anna_theme_4.jpg'); }
+
+/* Housewarming Card Specifics */
+.house-theme-1, .design-option.house-theme-1 { background-image: url('griha_pravesh_bg.png'); }
+.house-theme-2, .design-option.house-theme-2 { background-image: url('house_theme_2.jpg'); }
+.house-theme-3, .design-option.house-theme-3 { background-image: url('house_theme_3.jpg'); }
+
+.house-card.house-theme-1 { background-image: url('griha_pravesh_bg.png'); }
+.house-card.house-theme-2 { background-image: url('house_theme_2.jpg'); }
+.house-card.house-theme-3 { background-image: url('house_theme_3.jpg'); }
+
+.house-card {
+    background-size: cover;
+    background-position: center;
+    color: #4a1c0d;
+    border: 10px solid #8a2be2;
+    border-radius: 10px;
+}
+
+.house-card::after {
+    content: '';
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 2px solid rgba(138, 43, 226, 0.6);
+    pointer-events: none;
+    border-radius: 5px;
+}
+
+/* Anniversary Card Specifics */
+.anniversary-card {
+    background-image: url('wedding_bg.png'); /* Using elegant wedding background */
+    background-size: cover;
+    background-position: center;
+    color: #4a1c0d;
+    border: 10px solid var(--gold);
+    border-radius: 10px;
+}
+
+.anniversary-card::after {
+    content: '';
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 2px solid rgba(212, 175, 55, 0.6);
+    pointer-events: none;
+}
+
+/* Conference / Seminar Card Specifics */
+.conf-card {
+    background: #ffffff;
+    color: #334155;
+    border: 8px solid #1e3a8a;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.conf-card .card-inner-overlay {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 3rem;
+}
+
+.card-logo-container {
+    width: 200px;
+    height: auto;
+    max-height: 120px;
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-logo-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: #fff;
+    }
+    header, .card-actions {
+        display: none !important;
+    }
+    .result-container {
+        padding: 0;
+        margin: 0;
+    }
+    .generated-card {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        height: 100vh;
+    }
+}
+
+.card-photo-container {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    overflow: hidden;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.card-photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.puja-card .card-photo-container {
+    border-color: #c9651c;
+}
+
+.anna-card .card-photo-container {
+    border-color: #82b1ff;
+}
+
+.house-card .card-photo-container {
+    border-color: #8a2be2;
+}
+
+.anniversary-card .card-photo-container {
+    border-color: #d4af37;
+}
+
+.birthday-card {
+    background-image: url('birthday_bg.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.birthday-card .card-photo-container {
+    border-color: #ff6b81;
+}
+
+/* Birthday Themes */
+.birth-theme-1, .design-option.birth-theme-1 { background-image: url('birthday_bg.png'); }
+.birth-theme-2, .design-option.birth-theme-2 { background-image: url('birth_theme_2.jpg'); }
+.birth-theme-3, .design-option.birth-theme-3 { background-image: url('birth_theme_3.jpg'); }
+.birth-theme-4, .design-option.birth-theme-4 { background-image: url('birth_theme_4.jpg'); }
+
+.birthday-card.birth-theme-1 { background-image: url('birthday_bg.png'); }
+.birthday-card.birth-theme-2 { background-image: url('birth_theme_2.jpg'); }
+.birthday-card.birth-theme-3 { background-image: url('birth_theme_3.jpg'); }
+.birthday-card.birth-theme-4 { background-image: url('birth_theme_4.jpg'); }
+
+@media (max-width: 600px) {
+    .parents-section {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
